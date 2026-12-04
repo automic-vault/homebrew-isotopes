@@ -1,8 +1,8 @@
 class OpenhueCliIsotope < Formula
   desc "Automic Vault build of OpenHue CLI"
   homepage "https://github.com/automic-vault/openhue-cli"
-  url "https://github.com/automic-vault/openhue-cli/releases/download/0.26/cli-0.26.tgz"
-  sha256 "fda086cf05b5af41e74f3f100695eb265bc16085a693f15134d1a04ab7bd79d6"
+  url "https://github.com/automic-vault/openhue-cli/releases/download/0.27/cli-0.27.tgz"
+  sha256 "3aac22467d1f89547a03607eaab90cc39fe05aad37ab903e549f5c6ea44e5b19"
   license "Apache-2.0"
   def install
     bin.install "openhue"
