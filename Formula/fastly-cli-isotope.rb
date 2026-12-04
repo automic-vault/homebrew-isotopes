@@ -1,8 +1,8 @@
 class FastlyCliIsotope < Formula
   desc "Automic Vault build of Fastly CLI"
   homepage "https://github.com/automic-vault/fastly-cli"
-  url "https://github.com/automic-vault/fastly-cli/releases/download/v17.2.0/cli-17.2.0.tgz"
-  sha256 "a6cf328208a04db4d3bc49551bb0ecca48c3ed57e11b1fe4cee1f37adcafc78e"
+  url "https://github.com/automic-vault/fastly-cli/releases/download/v17.3.0/cli-17.3.0.tgz"
+  sha256 "40078632078fb980086011c53f9117d0ce56ef105e7e04ba37f357c6ab2158ec"
   license "Apache-2.0"
   conflicts_with "fastly", because: "both install `fastly`"
 
