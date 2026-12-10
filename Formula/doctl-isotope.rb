@@ -1,8 +1,8 @@
 class DoctlIsotope < Formula
   desc "Automic Vault-signed release of the DigitalOcean CLI"
   homepage "https://github.com/automic-vault/doctl"
-  url "https://github.com/automic-vault/doctl/releases/download/v2.16.0/cli-2.16.0.tgz"
-  sha256 "6a0865bf680f01cfcac9ffa21dcfb69e9899d050606c3cf1ff62ee99882f79ba"
+  url "https://github.com/automic-vault/doctl/releases/download/v2.17.0/cli-2.17.0.tgz"
+  sha256 "c3b569bc34a5b383e6fee4820bfdafa1cf1fb27b5f495d069608544d9abca436"
   license "Apache-2.0"
 
   depends_on :macos
