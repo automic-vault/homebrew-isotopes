@@ -1,8 +1,8 @@
 class WranglerIsotope < Formula
   desc "Automic Vault build of Cloudflare Wrangler"
   homepage "https://github.com/automic-vault/wrangler"
-  url "https://github.com/automic-vault/wrangler/releases/download/v4.172.1/cli-4.172.1.tgz"
-  sha256 "ef91058aecaa6446c9a580b84299fde105fe038c35ed63f05b9a6d76f755fffe"
+  url "https://github.com/automic-vault/wrangler/releases/download/v4.173.1/cli-4.173.1.tgz"
+  sha256 "89b8e87c412297b59211c6c3827633ac477c86efc20de8faf4517149dac9bfc8"
   license "Apache-2.0"
 
   depends_on arch: :arm64
