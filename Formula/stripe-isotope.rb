@@ -1,8 +1,8 @@
 class StripeIsotope < Formula
   desc "Automic Vault build of Stripe CLI"
   homepage "https://github.com/automic-vault/stripe-cli"
-  url "https://github.com/automic-vault/stripe-cli/releases/download/v1.56.1/cli-1.56.1.tgz"
-  sha256 "1d3c147c0c72d2d3a1d6dfc7d19fd9e8d808f4c96ebc1f2934b356d8dc70dc17"
+  url "https://github.com/automic-vault/stripe-cli/releases/download/v1.56.2/cli-1.56.2.tgz"
+  sha256 "d9f786af31e2ad9c98705db3bf2dc07c162f45d69168743ba56b63ed325da600"
   license "MIT"
   conflicts_with "stripe-cli", because: "both install `stripe`"
 
