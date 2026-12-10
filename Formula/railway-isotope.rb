@@ -1,8 +1,8 @@
 class RailwayIsotope < Formula
   desc "Automic Vault build of Railway CLI"
   homepage "https://github.com/automic-vault/railway-cli"
-  url "https://github.com/automic-vault/railway-cli/releases/download/v5.80.0/cli-5.80.0.tgz"
-  sha256 "8d0cf76a89f1dfa77dc8312cc84fbc649aebd50ca74751f6b337c6e8fa78b827"
+  url "https://github.com/automic-vault/railway-cli/releases/download/v5.80.2/cli-5.80.2.tgz"
+  sha256 "2c8171947908f32ae18c2d0d2628fd636d2370c30a2977aa1f1301a1d4fec5fc"
   license "MIT"
   conflicts_with "railway", because: "both install `railway`"
 
