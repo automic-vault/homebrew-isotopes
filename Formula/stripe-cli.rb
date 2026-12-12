@@ -1,8 +1,8 @@
 class StripeCli < Formula
   desc "Automic Vault build of Stripe CLI"
   homepage "https://github.com/automic-vault/stripe-cli"
-  url "https://github.com/automic-vault/stripe-cli/releases/download/v1.56.2/cli-1.56.2.tgz"
-  sha256 "d9f786af31e2ad9c98705db3bf2dc07c162f45d69168743ba56b63ed325da600"
+  url "https://github.com/automic-vault/stripe-cli/releases/download/v1.56.3/cli-1.56.3.tgz"
+  sha256 "3872b10542f44b0f4b94403ffde449315c64c3665d13924dc471f63eb2961bfa"
   license "MIT"
 
   def install
