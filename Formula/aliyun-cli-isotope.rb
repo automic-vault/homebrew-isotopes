@@ -1,8 +1,8 @@
 class AliyunCliIsotope < Formula
   desc "Automic Vault build of Alibaba Cloud CLI"
   homepage "https://github.com/automic-vault/aliyun-cli"
-  url "https://github.com/automic-vault/aliyun-cli/releases/download/v3.6.3/cli-3.6.3.tgz"
-  sha256 "6d010ce48384c8056ed75ccff3a1aaffca63b0a20a6dfb73da8ae4080b375ca7"
+  url "https://github.com/automic-vault/aliyun-cli/releases/download/v3.6.4/cli-3.6.4.tgz"
+  sha256 "249201c9c87c434982510c7325bedf37d51f7d30ec1fbe36e344472294e19d51"
   license "Apache-2.0"
 
   def install
