@@ -6,10 +6,6 @@ require "net/http"
 require "uri"
 
 FORMULAE = {
-  "Formula/scw-isotope.rb" => {
-    repo: "automic-vault/scaleway-cli",
-    asset: /^cli-(.+)\.tgz$/
-  },
   "Formula/gcloud-isotope.rb" => {
     repo: "automic-vault/gcloud",
     asset: /^cli-(.+)\.tgz$/
