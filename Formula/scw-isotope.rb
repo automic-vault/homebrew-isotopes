@@ -7,7 +7,7 @@ class ScwIsotope < Formula
 
   depends_on arch: :arm64
   depends_on :macos
-  conflicts_with "scaleway-cli", because: "both install scw"
+  conflicts_with "scw", because: "both install scw"
 
   def install
     system "/usr/bin/codesign", "--verify", "--strict", "-R",
