@@ -1,6 +1,6 @@
 cask "automic-vault" do
-  version "5.1.0"
-  sha256 "8bf72bf18b79396d50c4572cd5cab45e74725d34e90c20345405e16e59a5a101"
+  version "5.2.0"
+  sha256 "921b346ef3e1181cd3a4ef75e3b01a99052b0c611a4f45b011c7e8197b2084fa"
 
   url "https://github.com/automic-vault/automic-vault/releases/download/#{version}/Automic-Vault-#{version}.dmg"
   name "Automic Vault"
