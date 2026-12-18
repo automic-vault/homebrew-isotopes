@@ -466,6 +466,7 @@ formula_name() {
     railway-cli) echo railway-isotope ;;
     stripe-cli) echo stripe-isotope ;;
     doctl) echo doctl-isotope ;;
+    scaleway-cli) echo scw-isotope ;;
     wrangler) echo wrangler-isotope ;;
     gcloud) echo gcloud-isotope ;;
     ordercli) echo ordercli-isotope ;;
