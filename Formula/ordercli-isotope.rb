@@ -1,8 +1,8 @@
 class OrdercliIsotope < Formula
   desc "Automic Vault build of ordercli"
   homepage "https://github.com/automic-vault/ordercli"
-  url "https://github.com/automic-vault/ordercli/releases/download/v0.2.4/cli-0.2.4.tgz"
-  sha256 "75701cf0f1b3929ee089eae3b822b5d1391a70f833552dcadc132c2d119b2151"
+  url "https://github.com/automic-vault/ordercli/releases/download/v0.2.5/cli-0.2.5.tgz"
+  sha256 "e267daa731f18e94d42a04f1eb43c1de240885fd7b12c4dbf54749f20170ba86"
   license "MIT"
   def install
     bin.install "ordercli"
