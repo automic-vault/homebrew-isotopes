@@ -1,8 +1,8 @@
 class OpentofuIsotope < Formula
   desc "Automic Vault build of OpenTofu"
   homepage "https://github.com/automic-vault/opentofu"
-  url "https://github.com/automic-vault/opentofu/releases/download/v1.13.12/cli-1.13.12.tgz"
-  sha256 "b6a15b9d7fc1f56ab1546c6848b02d4e23803049bdee2ec94d31dfaf1f653bbb"
+  url "https://github.com/automic-vault/opentofu/releases/download/v1.13.13/cli-1.13.13.tgz"
+  sha256 "941b2da33310b907cb85f1fa5cf1427dd05561d235f37f1dbd58377a58fa6a75"
   license "MPL-2.0"
   conflicts_with "opentofu", because: "both install `tofu`"
 
