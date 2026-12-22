@@ -348,15 +348,13 @@ EOF
 
 git_clean() {
   local repo_dir="$1"
-  local rebase_apply rebase_merge
+  local rebase_apply rebase_merge status
 
-  rebase_apply="$(git -C "$repo_dir" rev-parse --path-format=absolute --git-path rebase-apply)"
-  rebase_merge="$(git -C "$repo_dir" rev-parse --path-format=absolute --git-path rebase-merge)"
+  rebase_apply="$(git -C "$repo_dir" rev-parse --path-format=absolute --git-path rebase-apply)" || return 1
+  rebase_merge="$(git -C "$repo_dir" rev-parse --path-format=absolute --git-path rebase-merge)" || return 1
+  status="$(git -C "$repo_dir" status --porcelain --untracked-files=normal)" || return 1
 
-  git -C "$repo_dir" diff --quiet &&
-    git -C "$repo_dir" diff --cached --quiet &&
-    ! git -C "$repo_dir" ls-files --others --exclude-standard | grep -q . &&
-    ! git -C "$repo_dir" diff --name-only --diff-filter=U | grep -q . &&
+  [[ -z "$status" ]] &&
     [[ ! -d "$rebase_apply" ]] &&
     [[ ! -d "$rebase_merge" ]] &&
     ! git -C "$repo_dir" rev-parse -q --verify MERGE_HEAD >/dev/null 2>&1 &&
