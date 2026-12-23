@@ -1,8 +1,8 @@
 class SupabaseCli < Formula
   desc "Automic Vault build of Supabase CLI"
   homepage "https://github.com/automic-vault/supabase-cli"
-  url "https://github.com/automic-vault/supabase-cli/releases/download/v3.7.0/cli-3.7.0.tgz"
-  sha256 "dcba308552a4f8706fc5b4073c05331eaaa4007a4f7664d8bfa5b90b1e218d28"
+  url "https://github.com/automic-vault/supabase-cli/releases/download/v3.8.0/cli-3.8.0.tgz"
+  sha256 "d00a6e981dc65962571534d3e8deed590c4c034f27abe8b1a4f7a2e502c0aa13"
   license "MIT"
   conflicts_with "supabase", because: "both install `supabase`"
 
