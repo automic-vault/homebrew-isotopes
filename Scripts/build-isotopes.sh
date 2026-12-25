@@ -575,8 +575,12 @@ process_repo() {
       echo "Cannot continue $fork_repo: automic-vault.yml is unavailable" >&2
       return 1
     fi
-    handoff_missing_manifest "$repo_dir" "$fork_repo" "$upstream_repo" "$source_tag"
-    exit 75
+    if [[ "$dry_run" == true && ! -e "$repo_dir" ]]; then
+      echo "Would check automic-vault.yml after cloning $fork_repo"
+    else
+      handoff_missing_manifest "$repo_dir" "$fork_repo" "$upstream_repo" "$source_tag"
+      exit 75
+    fi
   fi
 
   tag="$source_tag"

@@ -56,6 +56,19 @@ if grep -Fq 'Skipping automic-vault/doctl' <<<"$output"; then
   exit 1
 fi
 
+output="$(
+  PATH="$fixture/bin:$PATH" \
+    bash "$repo_root/Scripts/build-isotopes.sh" \
+      --dry-run \
+      --clone-root "$fixture/empty-clones" \
+      --repo doctl 2>&1
+)"
+
+printf '%s\n' "$output"
+grep -Fq 'Would check automic-vault.yml after cloning automic-vault/doctl' <<<"$output"
+grep -Fq 'Would rebase main onto upstream tag v1.177.0' <<<"$output"
+[[ ! -e "$fixture/empty-clones/doctl" ]]
+
 mkdir -p "$fixture/clones/gcloud"
 git -C "$fixture/clones/gcloud" init --quiet
 git -C "$fixture/clones/gcloud" remote add origin https://example.invalid/gcloud.git
