@@ -1,16 +1,19 @@
-#!/usr/local/bin/av inject -- /bin/bash
-# --- automic-vault
-# capabilities:
-#   gh: trusted
-#   gpg-signing: trusted
+#!/bin/bash
+# --- irnbru
+# policies:
+#   gh: write
+#   gpg: sign
+#   git-ssh: push
 # ---
-# shellcheck shell=bash disable=SC1008,SC2096
 set -euo pipefail
 
+# Older IrnBru runners set only AV_RUN. The helper verifies the live execution.
+if [[ -z "${BRU_RUN:-${AV_RUN:-}}" && "${1:-}" != --help && "${1:-}" != -h ]]; then
+  exec bru run "$0" "$@"
+fi
+
 org="automic-vault"
-# `av inject` executes this script through /dev/fd, so BASH_SOURCE cannot
-# identify the checkout. The builder is repository-local; use its invocation
-# directory to keep handoff resume commands executable.
+# Resolve the checkout from the invocation directory when running a snapshot.
 repo_root="$(git rev-parse --show-toplevel)"
 script_dir="$repo_root/Scripts"
 clone_root="${AUTOMIC_VAULT_REPO_CACHE:-${repo_root}/Isotopes}"
@@ -21,7 +24,8 @@ continue_update=false
 
 usage() {
   cat <<'EOF'
-Usage: scripts/build-isotopes.sh [--clone-root PATH] [--repo NAME] [--continue --tag TAG] [--dry-run]
+Usage: bru bless ./Scripts/build-isotopes.sh
+       bru run ./Scripts/build-isotopes.sh [--clone-root PATH] [--repo NAME] [--continue --tag TAG] [--dry-run]
 
 For each automic-vault fork, check the latest upstream GitHub release. The
 standalone gcloud repository instead tracks Google's official source archive.
@@ -263,7 +267,7 @@ handoff_to_agent() {
   local rebase_status="$5"
   local resume_command
 
-  printf -v resume_command 'cd %q && %q --clone-root %q --repo %q --continue --tag %q' \
+  printf -v resume_command 'cd %q && bru run %q --clone-root %q --repo %q --continue --tag %q' \
     "$repo_root" "$script_dir/build-isotopes.sh" "$clone_root" "${fork_repo#*/}" "$tag"
 
   cat >&2 <<EOF
@@ -295,7 +299,7 @@ handoff_archive_to_agent() {
   local tag="$3"
   local resume_command
 
-  printf -v resume_command 'cd %q && %q --clone-root %q --repo %q --continue --tag %q' \
+  printf -v resume_command 'cd %q && bru run %q --clone-root %q --repo %q --continue --tag %q' \
     "$repo_root" "$script_dir/build-isotopes.sh" "$clone_root" "${fork_repo#*/}" "$tag"
 
   cat >&2 <<EOF
@@ -327,7 +331,7 @@ handoff_missing_manifest() {
   local tag="$4"
   local retry_command
 
-  printf -v retry_command 'cd %q && %q --clone-root %q --repo %q' \
+  printf -v retry_command 'cd %q && bru run %q --clone-root %q --repo %q' \
     "$repo_root" "$script_dir/build-isotopes.sh" "$clone_root" "${fork_repo#*/}"
 
   cat >&2 <<EOF

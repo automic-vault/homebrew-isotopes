@@ -9,6 +9,17 @@ mkdir -p "$fixture/bin" "$fixture/clones/doctl"
 git -C "$fixture/clones/doctl" init --quiet
 git -C "$fixture/clones/doctl" remote add origin https://example.invalid/doctl.git
 
+# Exercise direct invocation without requesting real credentials in CI.
+cat >"$fixture/bin/bru" <<'EOF'
+#!/bin/bash
+set -eu
+[[ "$1" == run ]]
+shift
+export BRU_RUN=1
+exec /bin/bash "$@"
+EOF
+chmod +x "$fixture/bin/bru"
+
 # shellcheck disable=SC2016
 printf '%s\n' \
   '#!/bin/bash' \
@@ -52,6 +63,7 @@ grep -Fq 'CONTROLLING AGENT ACTION REQUIRED' <<<"$output"
 grep -Fq 'Latest upstream release tag: v1.177.0' <<<"$output"
 grep -Fq 'Missing file:' <<<"$output"
 grep -Fq 'Then retry discovery with:' <<<"$output"
+grep -Fq '&& bru run ' <<<"$output"
 if grep -Fq 'Skipping automic-vault/doctl' <<<"$output"; then
   echo "missing manifests must not be reported as successful skips" >&2
   exit 1
