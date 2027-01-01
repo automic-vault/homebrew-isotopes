@@ -1,8 +1,8 @@
 class ScwIsotope < Formula
   desc "Automic Vault signed build of the Scaleway CLI"
   homepage "https://github.com/automic-vault/scaleway-cli"
-  url "https://github.com/automic-vault/scaleway-cli/releases/download/v2.69.0/cli-2.69.0.tgz"
-  sha256 "a3fe109243cdf6ab8a83621b280e11936dab178de12bea40e66d5d3b2b2e4a8f"
+  url "https://github.com/automic-vault/scaleway-cli/releases/download/v2.70.0/cli-2.70.0.tgz"
+  sha256 "f51c2a9e13421eebe8f167da14fce95f3125d334cbcc1f3b5be595d3a8627988"
   license "Apache-2.0"
 
   depends_on arch: :arm64
