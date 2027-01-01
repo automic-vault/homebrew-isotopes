@@ -20,6 +20,7 @@ printf '%s\n' \
   'elif [[ "$1" == api && "${!#}" == "/repos/automic-vault/gcloud" ]]; then' \
   '  echo '\''{"parent":null,"default_branch":"main"}'\''' \
   'elif [[ "$1" == api && "${!#}" == "/repos/digitalocean/doctl/releases/latest" ]]; then' \
+  '  echo "irnbru: approved" >&2' \
   '  echo '\''{"tag_name":"v1.177.0","html_url":"https://example.invalid/v1.177.0"}'\''' \
   'elif [[ "$1 $2" == "release view" ]]; then' \
   '  exit 1' \

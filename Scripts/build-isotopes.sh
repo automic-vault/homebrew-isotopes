@@ -222,7 +222,7 @@ release_is_complete() {
 latest_release_json() {
   local repo="$1"
   local repo_name="$2"
-  local response
+  local response diagnostics
 
   if [[ "$repo_name" == wrangler ]]; then
     gh api -H "Accept: application/vnd.github+json" \
@@ -231,12 +231,18 @@ latest_release_json() {
     return
   fi
 
-  if response="$(gh api -H "Accept: application/vnd.github+json" "/repos/$repo/releases/latest" 2>&1)"; then
+  # Credential helpers can write approval notices even on successful requests.
+  diagnostics="$(mktemp "${TMPDIR:-/tmp}/isotope-gh.XXXXXX")" || return 1
+  if response="$(gh api -H "Accept: application/vnd.github+json" "/repos/$repo/releases/latest" 2>"$diagnostics")"; then
+    cat "$diagnostics" >&2
+    rm -f "$diagnostics"
     printf '%s\n' "$response"
-  elif [[ "$response" == *"HTTP 404"* ]]; then
+  elif grep -Fq 'HTTP 404' "$diagnostics"; then
+    rm -f "$diagnostics"
     printf '{}\n'
   else
-    echo "$response" >&2
+    cat "$diagnostics" >&2
+    rm -f "$diagnostics"
     return 1
   fi
 }
